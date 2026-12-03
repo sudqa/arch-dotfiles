@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# arch dotfiles installer (gum tui). idempotent, safe to rerun.
+# arch dotfiles installer. idempotent, safe to rerun.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -16,10 +16,8 @@ THEMES_FONTS=(noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra adw-gt
 [[ $EUID -eq 0 ]] && { echo "run as normal user, not root"; exit 1; }
 command -v pacman >/dev/null || { echo "not arch"; exit 1; }
 
-# gum bootstrap
-command -v gum >/dev/null || sudo pacman -S --needed --noconfirm gum
-
-step() { gum style --foreground 4 --bold "==> $*"; }
+step() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
+ask()  { read -r -p "$1 [Y/n] " a; [[ -z $a || $a =~ ^[Yy] ]]; }
 
 install_yay() {
   if command -v yay >/dev/null; then step "yay already installed"; return; fi
@@ -58,39 +56,27 @@ install_themes_fonts() {
 }
 
 install_dotfiles() {
-  mapfile -t dirs < <(find "$REPO" -mindepth 1 -maxdepth 1 -type d -not -name '.*' -printf '%f\n' | sort)
-  ((${#dirs[@]})) || { echo "no config dirs found"; return; }
-  step "choose config dirs"
-  mapfile -t picked < <(gum choose --no-limit --selected="$(IFS=,; echo "${dirs[*]}")" "${dirs[@]}")
-  ((${#picked[@]})) || { echo "nothing selected"; return; }
-  mode=$(gum choose --header "install mode" copy link)
+  step "installing dotfiles to $CONFIG_DEST"
+  read -r -p "mode: [c]opy or [l]ink? [c/l] " m
   mkdir -p "$CONFIG_DEST"
-  for name in "${picked[@]}"; do
+  for dir in "$REPO"/*/; do
+    name="$(basename "$dir")"
+    ask "install $name?" || continue
     target="$CONFIG_DEST/$name"
     if [[ -e $target || -L $target ]]; then
       mkdir -p "$BACKUP"
       mv "$target" "$BACKUP/$name"
       echo "backed up $name"
     fi
-    if [[ $mode == link ]]; then ln -s "$REPO/$name" "$target"; else cp -r "$REPO/$name" "$target"; fi
-    echo "$mode $name"
+    if [[ $m =~ ^[Ll] ]]; then ln -s "${dir%/}" "$target"; echo "linked $name"
+    else cp -r "${dir%/}" "$target"; echo "copied $name"; fi
   done
 }
 
-STEPS=("yay (aur helper)" "mount hdd" "packages" "themes and fonts" "dotfiles")
-mapfile -t chosen < <(gum choose --no-limit --header "select steps" \
-  --selected="$(IFS=,; echo "${STEPS[*]}")" "${STEPS[@]}")
-((${#chosen[@]})) || { echo "nothing selected"; exit 0; }
-gum confirm "run: ${chosen[*]} ?" || exit 0
-
-for s in "${chosen[@]}"; do
-  case "$s" in
-    "yay (aur helper)") install_yay ;;
-    "mount hdd")        mount_hdd ;;
-    "packages")         install_packages ;;
-    "themes and fonts") install_themes_fonts ;;
-    "dotfiles")         install_dotfiles ;;
-  esac
-done
+ask "yay (aur helper)?"   && install_yay
+ask "mount hdd?"          && mount_hdd
+ask "packages?"           && install_packages
+ask "themes and fonts?"   && install_themes_fonts
+ask "dotfiles?"           && install_dotfiles
 
 step "done"
