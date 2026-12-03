@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # arch dotfiles installer. idempotent, safe to rerun.
+# usage: ./install.sh [-y|--yes]   (-y skips all prompts, installs everything)
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -9,15 +10,18 @@ BACKUP="$HOME/.dotfiles_backup/$(date +%Y%m%d-%H%M%S)"
 # --- edit these ---
 HDD_UUID="4ACAE882CAE86B9F"
 HDD_MOUNT="/mnt/hdd"
-PACKAGES=(kitty fuzzel mpv eog ntfs-3g rocm-smi-lib xdg-desktop-portal xdg-desktop-portal-wlr)
+PACKAGES=(kitty fuzzel ntfs-3g rocm-smi-lib xdg-desktop-portal xdg-desktop-portal-wlr)
 THEMES_FONTS=(noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra adw-gtk-theme)
 # ------------------
+
+YES=0
+[[ ${1:-} == -y || ${1:-} == --yes ]] && YES=1
 
 [[ $EUID -eq 0 ]] && { echo "run as normal user, not root"; exit 1; }
 command -v pacman >/dev/null || { echo "not arch"; exit 1; }
 
 step() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
-ask()  { read -r -p "$1 [Y/n] " a; [[ -z $a || $a =~ ^[Yy] ]]; }
+ask()  { (( YES )) && return 0; read -r -p "$1 [Y/n] " a; [[ -z $a || $a =~ ^[Yy] ]]; }
 
 install_yay() {
   if command -v yay >/dev/null; then step "yay already installed"; return; fi
@@ -57,7 +61,6 @@ install_themes_fonts() {
 
 install_dotfiles() {
   step "installing dotfiles to $CONFIG_DEST"
-  read -r -p "mode: [c]opy or [l]ink? [c/l] " m
   mkdir -p "$CONFIG_DEST"
   for dir in "$REPO"/*/; do
     name="$(basename "$dir")"
@@ -68,8 +71,8 @@ install_dotfiles() {
       mv "$target" "$BACKUP/$name"
       echo "backed up $name"
     fi
-    if [[ $m =~ ^[Ll] ]]; then ln -s "${dir%/}" "$target"; echo "linked $name"
-    else cp -r "${dir%/}" "$target"; echo "copied $name"; fi
+    cp -r "${dir%/}" "$target"
+    echo "copied $name"
   done
 }
 
