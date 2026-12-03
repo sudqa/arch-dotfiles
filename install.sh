@@ -10,8 +10,8 @@ BACKUP="$HOME/.dotfiles_backup/$(date +%Y%m%d-%H%M%S)"
 # --- edit these ---
 HDD_UUID="4ACAE882CAE86B9F"
 HDD_MOUNT="/mnt/hdd"
-PACKAGES=(kitty fuzzel ntfs-3g rocm-smi-lib xdg-desktop-portal xdg-desktop-portal-wlr)
-THEMES_FONTS=(noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra adw-gtk-theme)
+PACKAGES=(kitty fuzzel ntfs-3g rocm-smi-lib xdg-desktop-portal xdg-desktop-portal-wlr
+          noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra adw-gtk-theme)
 # ------------------
 
 YES=0
@@ -54,11 +54,6 @@ install_packages() {
   sudo pacman -S --needed --noconfirm "${PACKAGES[@]}"
 }
 
-install_themes_fonts() {
-  step "installing themes and fonts"
-  sudo pacman -S --needed --noconfirm "${THEMES_FONTS[@]}"
-}
-
 install_dotfiles() {
   step "installing dotfiles to $CONFIG_DEST"
   mkdir -p "$CONFIG_DEST"
@@ -77,9 +72,8 @@ install_dotfiles() {
 }
 
 ask "yay (aur helper)?"   && install_yay
-ask "mount hdd?"          && mount_hdd
 ask "packages?"           && install_packages
-ask "themes and fonts?"   && install_themes_fonts
 ask "dotfiles?"           && install_dotfiles
+ask "mount hdd?"          && mount_hdd
 
 step "done"
