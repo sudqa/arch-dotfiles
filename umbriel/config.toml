@@ -1,0 +1,201 @@
+[include]
+files = []
+
+[include.optional]
+files = ["noctalia.toml"]
+
+[general]
+autostart = ["noctalia"]
+show_cheatsheet = false
+
+[output."AOC 24V1W 0x0000005A"]
+mode = "1920x1080@74.973"
+scale = 1
+workspaces = 5
+
+[appearance]
+prefer_no_csd = true
+border_width = 1
+outer_border_width = 1
+corner_radius = 8
+drag_opacity = 1
+
+[appearance.blur]
+enabled = true
+client_requests = false
+optimized = false
+passes = 3
+radius = 10
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 1.0
+
+[appearance.title_bar]
+mode = "on"
+height = 24
+font = "0"
+title_align = "left"
+buttons = ["minimize", "maximize", "close"]
+button_position = "right"
+button_size = 16
+button_glyph = "always"
+button_background = false
+
+[colors.title_bar]
+background = "#000000cc"
+background_unfocused = "#000000cc"
+close_glyph = "#ffffff80"
+maximize_glyph = "#ffffff80"
+minimize_glyph = "#ffffff80"
+close_glyph_hover = "#ffffff"
+maximize_glyph_hover = "#ffffff"
+minimize_glyph_hover = "#ffffff"
+
+[input.keyboard]
+numlock_toggle = true
+options = "caps:escape"
+
+[input.mouse]
+natural_scroll = false
+accel_profile = "flat"
+
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 24
+
+[input.focus]
+follows_mouse = "sloppy"
+hover_raises = false
+
+[animation.windows_drag]
+physics = true
+
+[keybinds]
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+Shift+B" = { action = "spawn zen-browser", repeat = false }
+"Mod+Shift+F" = { action = "spawn luciole", repeat = false }
+"Mod+Shift+Y" = { action = "spawn xdg-open https://www.youtube.com", repeat = false }
+"Mod+Shift+A" = { action = "spawn xdg-open https://claude.ai", repeat = false }
+
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+D"= "workspace-toggle-show-desktop"
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"XF86AudioRaiseVolume" = "spawn noctalia msg volume-up"
+"XF86AudioLowerVolume" = "spawn noctalia msg volume-down"
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", repeat = false }
+"Mod+Grave" = { action = "spawn noctalia msg mic-mute", repeat = false }
+"Mod+F1" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+F2" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+"Mod+F3" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+
+"Mod+H" = "window-focus-left"
+"Mod+J" = "window-focus-down"
+"Mod+K" = "window-focus-up"
+"Mod+L" = "window-focus-right"
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+
+"Mod+Shift+1" = "window-move-to-workspace-silent 1"
+"Mod+Shift+2" = "window-move-to-workspace-silent 2"
+"Mod+Shift+3" = "window-move-to-workspace-silent 3"
+"Mod+Shift+4" = "window-move-to-workspace-silent 4"
+"Mod+Shift+5" = "window-move-to-workspace-silent 5"
+
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+L" = "column-move-right"
+"Mod+Shift+J" = "window-move-down"
+"Mod+Shift+K" = "window-move-up"
+"Mod+Shift+Left" = "column-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "column-move-right"
+
+"Mod+WheelDown" = { action = "window-focus-right", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "window-focus-left", cooldown_ms = 150 }
+"Mod+Shift+WheelDown" = { action = "column-move-right", cooldown_ms = 150 }
+"Mod+Shift+WheelUp" = { action = "column-move-left", cooldown_ms = 150 }
+
+"Mod+S" = "scratchpad-toggle"
+"Mod+Shift+S" = "window-move-to-scratchpad"
+"Mod+Ctrl+S" = "window-restore-from-scratchpad"
+
+[layout]
+extent_presets = [0.5, 0.65,0.8]
+client_maximize = "column"
+
+[layout.struts]
+left = 3
+right = 3
+top = 0
+bottom = 0
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+
+[[workspace]]
+index = 1
+layout.mode = "stacking"
+
+[[workspace]]
+index = 4
+layout.mode = "stacking"
+
+[[window_rule]]
+opacity = 0.8
+blur = true
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+[hot_corners.top_left]
+enabled = true
+delay_ms = 500
+action = "overview-open"
