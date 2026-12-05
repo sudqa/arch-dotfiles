@@ -23,7 +23,7 @@ UUID=4ACAE882CAE86B9F  /mnt/hdd  ntfs-3g  uid=1000,gid=1000,umask=022,nofail  0 
 
 req pkgs
 ```bash
-sudo pacman -S --noconfirm kitty fuzzel ntfs-3g rocm-smi-lib xdg-desktop-portal xdg-desktop-portal-wlr noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra adw-gtk-theme
+sudo pacman -S --noconfirm kitty ntfs-3g noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra adw-gtk-theme
 ```
 
 mv the files to .config and reboot
