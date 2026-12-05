@@ -10,8 +10,7 @@ BACKUP="$HOME/.dotfiles_backup/$(date +%Y%m%d-%H%M%S)"
 # --- edit these ---
 HDD_UUID="4ACAE882CAE86B9F"
 HDD_MOUNT="/mnt/hdd"
-PACKAGES=(kitty fuzzel ntfs-3g rocm-smi-lib xdg-desktop-portal xdg-desktop-portal-wlr
-          noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra adw-gtk-theme)
+PACKAGES=(kitty fuzzel ntfs-3g noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra adw-gtk-theme)
 # ------------------
 
 YES=0
