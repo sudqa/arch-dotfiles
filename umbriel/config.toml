@@ -11,7 +11,7 @@ show_cheatsheet = false
 [output."AOC 24V1W 0x0000005A"]
 mode = "1920x1080@74.973"
 scale = 1
-workspaces = 5
+workspaces = 4
 
 [appearance]
 prefer_no_csd = true
@@ -24,15 +24,15 @@ drag_opacity = 1
 enabled = true
 client_requests = false
 optimized = false
-passes = 3
-radius = 10
+passes = 2
+radius = 8
 noise = 0.02
 brightness = 0.9
 contrast = 0.9
 saturation = 1.0
 
 [appearance.title_bar]
-mode = "on"
+mode = "negotiated"
 height = 24
 font = "0"
 title_align = "left"
@@ -54,7 +54,6 @@ minimize_glyph_hover = "#ffffff"
 
 [input.keyboard]
 numlock_toggle = true
-options = "caps:escape"
 
 [input.mouse]
 natural_scroll = false
@@ -69,13 +68,12 @@ follows_mouse = "sloppy"
 hover_raises = false
 
 [animation.windows_drag]
-physics = true
+physics = false
 
 [keybinds]
 "Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod+Shift+B" = { action = "spawn zen-browser", repeat = false }
-"Mod+Shift+F" = { action = "spawn luciole", repeat = false }
-"Mod+Shift+Y" = { action = "spawn xdg-open https://www.youtube.com", repeat = false }
+"Mod+B" = { action = "spawn zen-browser", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Shift+A" = { action = "spawn xdg-open https://claude.ai", repeat = false }
 
 "Mod+Q" = { action = "window-close", repeat = false }
@@ -103,7 +101,6 @@ physics = true
 "Mod+2" = "workspace-switch 2"
 "Mod+3" = "workspace-switch 3"
 "Mod+4" = "workspace-switch 4"
-"Mod+5" = "workspace-switch 5"
 
 "Mod+H" = "window-focus-left"
 "Mod+J" = "window-focus-down"
@@ -118,7 +115,6 @@ physics = true
 "Mod+Shift+2" = "window-move-to-workspace-silent 2"
 "Mod+Shift+3" = "window-move-to-workspace-silent 3"
 "Mod+Shift+4" = "window-move-to-workspace-silent 4"
-"Mod+Shift+5" = "window-move-to-workspace-silent 5"
 
 "Mod+Shift+H" = "column-move-left"
 "Mod+Shift+L" = "column-move-right"
@@ -134,13 +130,8 @@ physics = true
 "Mod+Shift+WheelDown" = { action = "column-move-right", cooldown_ms = 150 }
 "Mod+Shift+WheelUp" = { action = "column-move-left", cooldown_ms = 150 }
 
-"Mod+S" = "scratchpad-toggle"
-"Mod+Shift+S" = "window-move-to-scratchpad"
-"Mod+Ctrl+S" = "window-restore-from-scratchpad"
-
 [layout]
 extent_presets = [0.5, 0.65,0.8]
-client_maximize = "column"
 
 [layout.struts]
 left = 3
@@ -152,16 +143,12 @@ bottom = 0
 default_extent_fraction = 0.5
 
 [[workspace]]
-index = 1
-layout.mode = "stacking"
-
-[[workspace]]
 index = 4
 layout.mode = "stacking"
 
-[[window_rule]]
-opacity = 0.8
-blur = true
+[[workspace]]
+index = 1
+layout.mode = "stacking"
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
@@ -185,6 +172,10 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
+[[window_rule]]
+blur = true
+opacity = 1
+
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
 blur = true
@@ -195,7 +186,3 @@ blur_popups = true
 match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
 blur_optimized = false
 
-[hot_corners.top_left]
-enabled = true
-delay_ms = 500
-action = "overview-open"
