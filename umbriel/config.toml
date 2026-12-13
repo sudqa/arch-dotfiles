@@ -4,6 +4,9 @@ files = []
 [include.optional]
 files = ["noctalia.toml"]
 
+[environment]
+QT_QPA_PLATFORMTHEME = "qt6ct"
+
 [general]
 autostart = ["noctalia"]
 show_cheatsheet = false
@@ -32,7 +35,7 @@ contrast = 0.9
 saturation = 1.0
 
 [appearance.title_bar]
-mode = "negotiated"
+mode = "off"
 height = 24
 font = "0"
 title_align = "left"
@@ -68,7 +71,7 @@ follows_mouse = "sloppy"
 hover_raises = false
 
 [animation.windows_drag]
-physics = false
+physics = true
 
 [keybinds]
 "Mod+Return" = { action = "spawn kitty", repeat = false }
@@ -78,17 +81,16 @@ physics = false
 
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
-"Mod+D"= "workspace-toggle-show-desktop"
 "Mod+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Ctrl+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Minus" = "window-modify-primary-extent -0.02"
 "Mod+Equal" = "window-modify-primary-extent +0.02"
-"Mod+V" = { action = "window-toggle-floating", repeat = false }
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
-"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 "XF86AudioRaiseVolume" = "spawn noctalia msg volume-up"
 "XF86AudioLowerVolume" = "spawn noctalia msg volume-down"
 "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", repeat = false }
@@ -97,10 +99,10 @@ physics = false
 "Mod+F2" = { action = "spawn noctalia msg screenshot-window", repeat = false }
 "Mod+F3" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
 
-"Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+4" = "workspace-switch 4"
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
 
 "Mod+H" = "window-focus-left"
 "Mod+J" = "window-focus-down"
@@ -111,10 +113,10 @@ physics = false
 "Mod+Up" = "window-focus-up"
 "Mod+Right" = "window-focus-right"
 
-"Mod+Shift+1" = "window-move-to-workspace-silent 1"
-"Mod+Shift+2" = "window-move-to-workspace-silent 2"
-"Mod+Shift+3" = "window-move-to-workspace-silent 3"
-"Mod+Shift+4" = "window-move-to-workspace-silent 4"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
 
 "Mod+Shift+H" = "column-move-left"
 "Mod+Shift+L" = "column-move-right"
@@ -133,12 +135,6 @@ physics = false
 [layout]
 extent_presets = [0.5, 0.65,0.8]
 
-[layout.struts]
-left = 3
-right = 3
-top = 0
-bottom = 0
-
 [layout.scrolling]
 default_extent_fraction = 0.5
 
@@ -146,9 +142,9 @@ default_extent_fraction = 0.5
 index = 4
 layout.mode = "stacking"
 
-[[workspace]]
-index = 1
-layout.mode = "stacking"
+[[window_rule]]
+blur = true
+opacity = 1
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
@@ -171,10 +167,6 @@ match.title = "^notificationtoasts_.+_desktop"
 default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
-
-[[window_rule]]
-blur = true
-opacity = 1
 
 [[layer_rule]]
 match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
