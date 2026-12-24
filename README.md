@@ -1,3 +1,5 @@
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/84f60041-689a-43a0-a23d-73a2719b1e68" />
+
 https://github.com/user-attachments/assets/33e062df-0ef5-4445-acce-7590d82b78ce
 
 ### auto installation 
